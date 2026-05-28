@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { FAQ, FAQDocument } from './faqs/schemas/faq.schema';
@@ -13,4 +13,17 @@ export class FaqController {
   async getAllFaqs(): Promise<FAQ[]> {
     return this.faqModel.find().exec();
   }
+  @Post()
+
+async createFAQ(@Body() body: any) {
+
+  const faq = new this.faqModel({
+    question: body.question,
+    answer: body.answer,
+    category: body.category,
+    actionUrl: body.actionUrl,
+  });
+
+  return faq.save();
+}
 }
